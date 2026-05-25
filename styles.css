@@ -557,17 +557,17 @@ h1 {
   }
 
   .bin-footer {
-    right: 72px;
+    right: 14px;
     bottom: calc(38px + env(safe-area-inset-bottom));
-    left: 72px;
+    left: 14px;
     grid-template-columns: repeat(5, minmax(42px, 1fr));
-    gap: 6px;
+    gap: 5px;
   }
 
   .bin {
     grid-template-rows: 1fr 11px 22px;
     height: 58px;
-    min-width: 42px;
+    min-width: 0;
     border-width: 2px;
   }
 
@@ -619,16 +619,6 @@ h1 {
   .project-carousel {
     width: calc(100% - 56px);
     padding: 12px;
-  }
-
-  .bin-footer {
-    right: 14px;
-    left: 14px;
-    gap: 5px;
-  }
-
-  .bin {
-    min-width: 0;
   }
 
   .status-line {
