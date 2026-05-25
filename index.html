@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oscar Capraro</title>
+    <meta name="description" content="Oscar Capraro portfolio presented as a retro macrodata refinement interface." />
+    <link rel="stylesheet" href="styles.css?v=opaque-flow" />
+  </head>
+  <body>
+    <main class="mdr-screen" aria-label="Oscar Capraro macrodata portfolio screen">
+      <div class="crt-overlay" aria-hidden="true"></div>
+      <header class="file-header">
+        <div class="header-box">
+          <h1>Oscar Capraro</h1>
+          <div class="complete"><span id="completion">0</span>% Complete</div>
+        </div>
+      </header>
+
+      <section class="number-plane" id="numberPlane" aria-label="Macrodata numbers and projects">
+        <button class="project-arrow project-arrow-left" id="projectPrev" type="button" aria-label="Previous project">‹</button>
+        <article class="project-carousel" aria-live="polite">
+          <p id="projectKicker">Project File 01</p>
+          <h2 id="projectTitle">Obsidian Math+</h2>
+          <dl>
+            <div>
+              <dt>Category</dt>
+              <dd id="projectCategory">Obsidian Plugin</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd id="projectStack">TypeScript, Obsidian API, Excalidraw</dd>
+            </div>
+            <div>
+              <dt>Signal</dt>
+              <dd id="projectSignal">A math-note workflow for Obsidian that turns quick LaTeX blocks into rendered notes with freeform Excalidraw annotations.</dd>
+            </div>
+          </dl>
+          <a
+            class="project-link"
+            id="projectLink"
+            href="https://github.com/ocapraro/obsidian-math-plus"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open Obsidian Math+ on GitHub"
+          >
+            GitHub
+          </a>
+        </article>
+        <button class="project-arrow project-arrow-right" id="projectNext" type="button" aria-label="Next project">›</button>
+      </section>
+
+      <footer class="bin-footer" aria-label="Sorting bins">
+        <button class="bin is-active" type="button" data-bin="01">
+          <span class="flap flap-left" aria-hidden="true"></span>
+          <span class="flap flap-right" aria-hidden="true"></span>
+          <strong><b>01</b></strong>
+          <span class="meter"><i style="width: 0%"></i></span>
+          <small>0%</small>
+        </button>
+        <button class="bin" type="button" data-bin="02">
+          <span class="flap flap-left" aria-hidden="true"></span>
+          <span class="flap flap-right" aria-hidden="true"></span>
+          <strong><b>02</b></strong>
+          <span class="meter"><i style="width: 0%"></i></span>
+          <small>0%</small>
+        </button>
+        <button class="bin" type="button" data-bin="03">
+          <span class="flap flap-left" aria-hidden="true"></span>
+          <span class="flap flap-right" aria-hidden="true"></span>
+          <strong><b>03</b></strong>
+          <span class="meter"><i style="width: 0%"></i></span>
+          <small>0%</small>
+        </button>
+        <button class="bin" type="button" data-bin="04">
+          <span class="flap flap-left" aria-hidden="true"></span>
+          <span class="flap flap-right" aria-hidden="true"></span>
+          <strong><b>04</b></strong>
+          <span class="meter"><i style="width: 0%"></i></span>
+          <small>0%</small>
+        </button>
+        <button class="bin" type="button" data-bin="05">
+          <span class="flap flap-left" aria-hidden="true"></span>
+          <span class="flap flap-right" aria-hidden="true"></span>
+          <strong><b>05</b></strong>
+          <span class="meter"><i style="width: 0%"></i></span>
+          <small>0%</small>
+        </button>
+      </footer>
+
+      <div class="status-line" aria-live="polite">
+        <span id="coordinates">0x018775</span>
+        <span>:</span>
+        <span id="message">0x00DC11</span>
+      </div>
+    </main>
+    <script src="script.js?v=opaque-flow"></script>
+  </body>
+</html>
