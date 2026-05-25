@@ -14,6 +14,7 @@ const projectStack = document.querySelector("#projectStack");
 const projectSignal = document.querySelector("#projectSignal");
 const projectLink = document.querySelector("#projectLink");
 const projectCarousel = document.querySelector(".project-carousel");
+const portraitMobile = window.matchMedia("(max-width: 720px) and (orientation: portrait)");
 
 const rows = [
   "0 2 9 1 4 5 5 5 4 8 4 4 6 5 9 8 1 7",
@@ -76,8 +77,13 @@ function renderNumbers() {
   digits = [];
   const width = numberPlane.clientWidth;
   const height = numberPlane.clientHeight;
-  const rowGap = (height - 28) / 7;
-  const colGap = (width - 30) / 17;
+  const digitWidth = portraitMobile.matches ? 26 : 30;
+  const digitHeight = portraitMobile.matches ? 24 : 28;
+  const minColumnGap = portraitMobile.matches ? 44 : 0;
+  const rowGap = (height - digitHeight) / 7;
+  const colGap = Math.max((width - digitWidth) / 17, minColumnGap);
+  const gridWidth = digitWidth + colGap * 17;
+  const leftOffset = (width - gridWidth) / 2;
 
   rows.forEach((row, rowIndex) => {
     row.split(" ").forEach((value, columnIndex) => {
@@ -87,7 +93,7 @@ function renderNumbers() {
       digit.textContent = value;
       digit.dataset.row = rowIndex;
       digit.dataset.column = columnIndex;
-      digit.style.left = `${columnIndex * colGap}px`;
+      digit.style.left = `${leftOffset + columnIndex * colGap}px`;
       digit.style.top = `${rowIndex * rowGap}px`;
       digit.addEventListener("click", () => selectDigit(digit));
       digit.addEventListener("mouseenter", () => magnifyDigits(rowIndex, columnIndex));
@@ -118,6 +124,11 @@ function resetMagnification() {
 }
 
 function syncBinFooterPosition() {
+  if (portraitMobile.matches) {
+    binFooter.style.removeProperty("bottom");
+    return;
+  }
+
   const screenRect = mdrScreen.getBoundingClientRect();
   const numberRect = numberPlane.getBoundingClientRect();
   const firstBinRect = bins[0].getBoundingClientRect();
@@ -386,6 +397,11 @@ numberPlane.addEventListener("focusout", (event) => {
   }
 });
 window.addEventListener("resize", () => {
+  renderNumbers();
+  syncBinFooterPosition();
+});
+
+portraitMobile.addEventListener("change", () => {
   renderNumbers();
   syncBinFooterPosition();
 });
